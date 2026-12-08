@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+dist/
+out/
+*.log
+.DS_Store
+.electron-cache/
+.electron-profile/
+artifacts/

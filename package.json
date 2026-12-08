@@ -1,0 +1,106 @@
+{
+  "name": "markdown-studio",
+  "productName": "Markdown Studio",
+  "version": "1.0.0",
+  "description": "A fast, minimal, distraction-free Markdown reader and editor for the desktop.",
+  "main": "main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "smoke": "electron . --smoke-test",
+    "check": "node --check main.js && node --check preload.js && node --check renderer/js/app.js && node --check renderer/js/editor.js && node --check renderer/js/preview.js && node --check renderer/js/sidebar.js && node --check renderer/js/theme-init.js && node --check scripts/smoke.js",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux deb AppImage",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "highlight.js": "^11.12.0",
+    "marked": "^18.4.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "commonjs",
+  "keywords": [
+    "electron",
+    "markdown",
+    "editor",
+    "reader",
+    "desktop",
+    "vanilla-javascript"
+  ],
+  "author": "Markdown Studio",
+  "build": {
+    "appId": "com.markdownstudio.app",
+    "productName": "Markdown Studio",
+    "copyright": "Copyright © 2026 Markdown Studio",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "artifactName": "Markdown-Studio-${version}-${arch}.${ext}",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "!node_modules/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "Markdown Studio <hello@markdownstudio.app>",
+      "vendor": "Markdown Studio",
+      "synopsis": "A fast, minimal, distraction-free Markdown reader and editor.",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "priority": "optional"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Markdown Studio"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    }
+  },
+  "homepage": "https://markdownstudio.app",
+  "desktopName": "markdown-studio"
+}
